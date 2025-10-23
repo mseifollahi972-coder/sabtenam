@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم ثبت‌نام</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f3f4f6; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+        <h1 class="text-2xl font-bold text-blue-600 mb-4">فرم ثبت‌نام دوره ضمن خدمت</h1>
+        <form id="registrationForm" class="space-y-4">
+            <div>
+                <label for="fullName" class="block text-sm font-medium text-gray-700">نام و نام خانوادگی</label>
+                <input type="text" id="fullName" name="fullName" required class="mt-1 p-2 w-full border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="نام و نام خانوادگی خود را وارد کنید">
+            </div>
+            <div>
+                <label for="day" class="block text-sm font-medium text-gray-700">روز شرکت</label>
+                <select id="day" name="day" required class="mt-1 p-2 w-full border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="" disabled selected>یک روز انتخاب کنید</option>
+                    <option value="1404-08-03">شنبه 3 آبان 1404</option>
+                    <option value="1404-08-04">یک‌شنبه 4 آبان 1404</option>
+                    <option value="1404-08-05">دوشنبه 5 آبان 1404</option>
+                    <option value="1404-08-06">سه‌شنبه 6 آبان 1404</option>
+                    <option value="1404-08-07">چهارشنبه 7 آبان 1404</option>
+                    <option value="1404-08-08">پنج‌شنبه 8 آبان 1404</option>
+                </select>
+            </div>
+            <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700">ثبت‌نام</button>
+        </form>
+        <p id="message" class="mt-4 text-center text-sm text-gray-600"></p>
+    </div>
+
+    <script>
+        const maxRegistrationsPerDay = 50;
+        const registrations = {
+            '1404-08-03': 0,
+            '1404-08-04': 0,
+            '1404-08-05': 0,
+            '1404-08-06': 0,
+            '1404-08-07': 0,
+            '1404-08-08': 0
+        };
+
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('fullName').value;
+            const day = document.getElementById('day').value;
+
+            if (registrations[day] >= maxRegistrationsPerDay) {
+                document.getElementById('message').innerText = 'ظرفیت برای این روز پر شده است.';
+                document.getElementById('message').classList.add('text-red-500');
+                return;
+            }
+
+            registrations[day]++;
+            document.getElementById('message').innerText = `ثبت‌نام ${fullName} برای ${document.querySelector(`#day option[value="${day}"]`).textContent} با موفقیت انجام شد.`;
+            document.getElementById('message').classList.remove('text-red-500');
+            document.getElementById('message').classList.add('text-green-500');
+            document.getElementById('registrationForm').reset();
+        });
+    </script>
+</body>
+</html>
